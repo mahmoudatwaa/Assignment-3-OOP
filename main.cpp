@@ -58,6 +58,9 @@ int main() {
         case 2:
             play_numerical(); 
             break;   
+        case 3:
+            play_memory();
+            break;
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
