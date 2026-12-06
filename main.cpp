@@ -1,7 +1,17 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include "Numerical_Game.h"
+#include "Memory-Game.h"
 #include <iostream>
+    
+void play_memory() {
+    auto ui = std::make_shared<memoryConsoleUI>();
+    auto board = std::make_shared<memoryboard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -28,6 +38,7 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Game (3x3)\n"
+            << "3. Memory Game (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
