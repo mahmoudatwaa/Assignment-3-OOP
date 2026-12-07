@@ -4,10 +4,10 @@
 #include <limits>
 
 // ==================== Memory-Game ====================
-memoryboard::memoryboard()
+MemoryBoard::MemoryBoard()
     : bgf::Board<char>(3, 3, BLANK) {
 }
-bool memoryboard::update_board(const bgf::Move<char>& move) {
+bool MemoryBoard::update_board(const bgf::Move<char>& move) {
 
     int x = move.get_x();
     int y = move.get_y();
@@ -22,20 +22,8 @@ bool memoryboard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool memoryboard::undo_move(const bgf::Move<char>& move) {
-    int x = move.get_x();
-    int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] == BLANK) {
-        return false;
-    }
-
-    board[x][y] = BLANK;
-    --n_moves;
-    return true;
-}
-
-bool memoryboard::is_win(const bgf::Player<char>& player) const {
+bool MemoryBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
     for (int i = 0; i < 3; ++i) {
@@ -49,15 +37,11 @@ bool memoryboard::is_win(const bgf::Player<char>& player) const {
         (board[0][2] == s && board[1][1] == s && board[2][0] == s);
 }
 
-bool memoryboard::is_draw(const bgf::Player<char>& player) const {
+bool MemoryBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 9 && !is_win(player);
 }
 
-std::unique_ptr<bgf::Board<char>> memoryboard::clone() const {
-    return std::make_unique<memoryboard>(*this);
-}
-
-std::vector<bgf::Move<char>> memoryboard::get_valid_moves(char symbol) const {
+std::vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
     moves.reserve(9 - n_moves);
 
@@ -71,13 +55,13 @@ std::vector<bgf::Move<char>> memoryboard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-std::vector<std::vector<char>> memoryboard::get_display_matrix() const {
+std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const {
     std::vector<std::vector<char>> display = board;
 
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
             if (display[i][j] != BLANK) {
-                display[i][j] = '?';
+                display[i][j] = HIDDEN;
             }
         }
     }
@@ -86,14 +70,23 @@ std::vector<std::vector<char>> memoryboard::get_display_matrix() const {
 }
    
 //=====================memoryConsoleUI=====================
-memoryConsoleUI::memoryConsoleUI()
+MemoryConsoleUI::MemoryConsoleUI()
     : bgf::ConsoleUI<char>(3) {
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> memoryConsoleUI::setup_players() {
+std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
+        
+        while (true) {
+            type = prompt_player_type(label);
+            if (type == bgf::PlayerType::AI) {
+                std::cout << "AI is not supported in Memory Game. Please choose again.\n";
+                continue;
+            }
+            break;
+        }
 
         switch (type) {
         case bgf::PlayerType::RANDOM:
@@ -110,7 +103,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> memoryConsoleUI::setup_players
     };
 }
 
-std::optional<bgf::Move<char>> memoryConsoleUI::get_human_move(const bgf::Player<char>& player) {
+std::optional<bgf::Move<char>> MemoryConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
         << "), enter x and y (0 to 2): ";
