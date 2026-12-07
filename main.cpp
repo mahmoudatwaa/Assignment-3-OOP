@@ -5,8 +5,8 @@
 #include <iostream>
     
 void play_memory() {
-    auto ui = std::make_shared<memoryConsoleUI>();
-    auto board = std::make_shared<memoryboard>();
+    auto ui = std::make_shared<MemoryConsoleUI>();
+    auto board = std::make_shared<MemoryBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
