@@ -70,7 +70,7 @@ std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const {
     return display;
 }
    
-//=====================memoryConsoleUI=====================
+//=====================MemoryConsoleUI=====================
 MemoryConsoleUI::MemoryConsoleUI()
     : bgf::ConsoleUI<char>(3) {
 }
