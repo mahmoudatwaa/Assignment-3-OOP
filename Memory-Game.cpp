@@ -78,7 +78,7 @@ MemoryConsoleUI::MemoryConsoleUI()
 std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
-        bgf::PlayerType type = prompt_player_type(label);
+        bgf::PlayerType type ;
         
         while (true) {
             type = prompt_player_type(label);
