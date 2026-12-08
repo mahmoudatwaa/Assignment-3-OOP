@@ -41,6 +41,7 @@ bool MemoryBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 9 && !is_win(player);
 }
 
+
 std::vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
     moves.reserve(9 - n_moves);
