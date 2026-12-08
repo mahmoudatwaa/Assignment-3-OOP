@@ -26,19 +26,7 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
     ++n_moves;
     return true;
 }
-bool NumericalBoard::undo_move(const bgf::Move<int>& move) {
-    int x = move.get_x();
-    int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] == BLANK) {
-        return false;
-    }
-    int num = board[x][y];
-    board[x][y] = BLANK;
-    used[num] = false;
-    --n_moves;
-    return true;
-}
  bool NumericalBoard::is_win(const bgf::Player<int>& player) const {
     
 
@@ -81,12 +69,18 @@ std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
 std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, int symbol) -> std::shared_ptr<bgf::Player<int>> {
         std::string name = prompt_player_name(label);
-        bgf::PlayerType type = prompt_player_type(label);
+        bgf::PlayerType type ;
 
+        while (true) {
+            type = prompt_player_type(label);
+            if (type == bgf::PlayerType::AI) {
+                std::cout << "AI is not supported in Numerical Game. Please choose again.\n";
+                continue;
+            }
+            break;
+        }
         switch (type) {
         case bgf::PlayerType::RANDOM:
-            return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
-        case bgf::PlayerType::AI:
             return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
