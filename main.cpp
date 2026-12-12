@@ -2,6 +2,7 @@
 #include "XO_Game.h"
 #include "Numerical_Game.h"
 #include "Memory-Game.h"
+#include "Misere_Game.h"
 #include <iostream>
     
 void play_memory() {
@@ -30,6 +31,14 @@ void play_numerical() {
     bgf::GameEngine<int> game(board, players, ui);
     game.run();
 }
+void play_misere() {
+    auto ui = std::make_shared<MisereXOConsoleUI>();
+    auto board = std::make_shared<MisereXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -39,6 +48,7 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Game (3x3)\n"
             << "3. Memory Game (3x3)\n"
+            << "5. Misere X-O (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -60,6 +70,9 @@ int main() {
             break;   
         case 3:
             play_memory();
+            break;
+        case 5:
+            play_misere();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
