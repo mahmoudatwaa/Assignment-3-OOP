@@ -7,8 +7,8 @@
 #include "SUS_Game.h"   
 #include "FourInARow.h"   
 void play_SUS() {
-    auto ui = std::make_shared<SUSConsoleUI>();
     auto board = std::make_shared<SUSBoard>();
+    auto ui = std::make_shared<SUSConsoleUI>(board);
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
