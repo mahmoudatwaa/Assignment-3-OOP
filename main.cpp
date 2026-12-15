@@ -8,6 +8,8 @@
 #include "FourInARow.h"   
 #include "FiveByFive_Game.h"
 #include "Word_Game.h"
+#include "Pyramid_Game.h"
+#include "FourByFour_Game.h"
 
 void play_SUS() {
     auto board = std::make_shared<SUSBoard>();
@@ -72,6 +74,23 @@ game.run();
    bgf::GameEngine<char> game(board, players, ui);
 game.run();
 }
+void play_FourByFour() {
+    auto ui = std::make_shared<FourByFourConsoleUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_Pyramid() {
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+    }
 }
 int main() {
     while (true) {
@@ -86,6 +105,8 @@ int main() {
             << "6. Four in a Row (7x6)\n"
             << "7.FiveByFive Game (5x5)\n"
             << "8. Word Game (3x3)\n"
+            << "9. Four by Four Game\n"
+            << "8. Pyramid Game\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -119,6 +140,12 @@ int main() {
             break;
             case 7:
             play_FiveByfive();
+            break;
+            case 8:
+            play_FourByFour();
+            break;
+            case 9:
+            play_Pyramid();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
