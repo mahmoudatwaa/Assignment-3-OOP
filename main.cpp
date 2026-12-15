@@ -6,9 +6,12 @@
 #include <iostream>
 #include "SUS_Game.h"   
 #include "FourInARow.h"   
+#include "FiveByFive_Game.h"
+#include "Word_Game.h"
+
 void play_SUS() {
-    auto ui = std::make_shared<SUSConsoleUI>();
     auto board = std::make_shared<SUSBoard>();
+    auto ui = std::make_shared<SUSConsoleUI>(board);
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -56,7 +59,20 @@ void play_misere() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-
+void play_FiveByfive(){
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+   bgf::GameEngine<char> game(board, players, ui);
+game.run();
+    void play_Word(){
+    auto ui = std::make_shared<WordConsoleUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
+   bgf::GameEngine<char> game(board, players, ui);
+game.run();
+}
+}
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -68,6 +84,8 @@ int main() {
             << "4. SUS Game (3x3)\n"
             << "5. Misere X-O (3x3)\n"
             << "6. Four in a Row (7x6)\n"
+            << "7.FiveByFive Game (5x5)\n"
+            << "8. Word Game (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -98,6 +116,9 @@ int main() {
             break;
         case 6:
             play_four_in_a_row();
+            break;
+            case 7:
+            play_FiveByfive();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
