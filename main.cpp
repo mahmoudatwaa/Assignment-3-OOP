@@ -67,6 +67,7 @@ void play_FiveByfive(){
     auto players = ui->setup_players();
    bgf::GameEngine<char> game(board, players, ui);
 game.run();
+}
     void play_Word(){
     auto ui = std::make_shared<WordConsoleUI>();
     auto board = std::make_shared<WordBoard>();
@@ -91,7 +92,7 @@ void play_Pyramid() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
     }
-}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -154,3 +155,4 @@ int main() {
     }
     return 0;
 }
+
