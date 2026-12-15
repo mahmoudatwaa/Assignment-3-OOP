@@ -62,6 +62,37 @@ void play_misere() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_FiveByfive(){
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+   bgf::GameEngine<char> game(board, players, ui);
+game.run();
+}
+    void play_Word(){
+    auto ui = std::make_shared<WordConsoleUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
+   bgf::GameEngine<char> game(board, players, ui);
+game.run();
+}
+void play_FourByFour() {
+    auto ui = std::make_shared<FourByFourConsoleUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_Pyramid() {
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+    }
 
 void play_FiveByfive(){
     auto ui = std::make_shared<FiveByFiveConsoleUI>();
@@ -184,3 +215,4 @@ int main() {
     }
     return 0;
 }
+
