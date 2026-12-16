@@ -1,0 +1,15 @@
+CS213 - Assignment 3 - Part 2
+Section: 21 Eng\ Dalia
+Instructor: Dr. Mohammed El-Ramly
+
+Team leader: Mahmoud
+Phone: 01055169219
+
+Members:
+1. Mahmoud Mahmoud Mohammed   | ID: 20250615 | 20250615@stud.fci-cu.edu.eg | #5 Misere game , #6 Diamond | group-> Numerical game (with Mohammed) , Infintiy game (with Marei)
+
+2. Ziad Mohammed Abdelmoneam  | ID: 20250261 | 20250261@stud.fci-cu.edu.eg | #1 SUS game , #2 Four by four | group-> Memory game (with Marei) , GUI
+
+3. Mohammed Ezzat Abdelkader  | ID: 20250576 | 20250576@stud.fci-cu.edu.eg | #3 Word game , #4 Five by five | group-> Numerical game (with Mahmoud) , Report the project
+
+4. Marei Ahmed Marei Mounir   | ID: 20250618 | 20250618@stud.fci-cu.edu.eg | #7 Four in row , #8 Pyramid game | group-> Memory game (with Ziad) , Infintiy game (with Mahmoud)
